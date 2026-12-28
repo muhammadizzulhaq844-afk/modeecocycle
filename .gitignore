@@ -1,0 +1,12 @@
+.env
+.env.supabase
+*.log
+.DS_Store
+Thumbs.db
+
+# Log dan unggahan lokal
+/storage/logs/*
+!/storage/logs/.gitkeep
+/public/uploads/modules/*
+/public/uploads/deposits/*
+/storage/backups/*

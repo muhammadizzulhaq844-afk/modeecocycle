@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Ilustrasi Pengenalan Sampah B3">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="55%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <circle cx="670" cy="110" r="140" fill="#fbbf24" opacity="0.16"/>
+  <circle cx="130" cy="390" r="130" fill="#f87171" opacity="0.12"/>
+  <g transform="translate(245,80)">
+    <path d="M155 34 L290 278 L20 278 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="14" stroke-linejoin="round"/>
+    <rect x="143" y="114" width="24" height="92" rx="12" fill="#92400e"/>
+    <circle cx="155" cy="238" r="15" fill="#92400e"/>
+    <rect x="25" y="190" width="46" height="92" rx="8" fill="#1e293b" opacity="0.9"/>
+    <rect x="38" y="178" width="20" height="12" rx="3" fill="#94a3b8"/>
+    <rect x="36" y="218" width="24" height="36" rx="4" fill="#f59e0b"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Ilustrasi Reduce Reuse Recycle 3R">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="50%" stop-color="#198754"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <circle cx="400" cy="240" r="175" fill="#ffffff" opacity="0.1"/>
+  <circle cx="400" cy="240" r="130" fill="none" stroke="#dcfce7" stroke-width="26" stroke-dasharray="180 92" stroke-linecap="round"/>
+  <g fill="#dcfce7">
+    <polygon points="400,72 442,120 358,120" transform="rotate(24 400 240)"/>
+    <polygon points="400,72 442,120 358,120" transform="rotate(144 400 240)"/>
+    <polygon points="400,72 442,120 358,120" transform="rotate(264 400 240)"/>
+  </g>
+  <text x="400" y="264" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="88" font-weight="800">3R</text>
+</svg>

@@ -1,0 +1,20 @@
+# ECOCYCLE — fallback untuk hosting yang document root-nya mengarah ke root proyek.
+# Jika document root sudah mengarah ke folder public/, file ini tidak digunakan.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jangan layani file sensitif langsung dari root proyek.
+    RewriteRule ^(\.env|app|config|database|scripts|storage|tests)(/|$) - [F,NC,L]
+
+    # Semua request lain diteruskan ke front controller di public/.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Tolak akses ke file tersembunyi (.env, .git, dsb.).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
