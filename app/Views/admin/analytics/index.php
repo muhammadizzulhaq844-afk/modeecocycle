@@ -27,17 +27,19 @@ foreach ($wasteByCategory as $row) {
     }
 }
 ?>
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 fw-bold mb-1">Analitik Lingkungan</h1>
-        <p class="text-secondary mb-0">
-            Ringkasan dampak nyata dari setoran sampah terverifikasi, pembelajaran, dan kuis. Periode
-            <strong><?= e($fromLabel) ?></strong> sampai <strong><?= e($toLabel) ?></strong>.
-        </p>
-    </div>
-    <div class="d-flex gap-2 align-self-start align-self-md-center">
-        <a href="<?= e(url('/admin/reports')) ?>" class="btn btn-outline-success btn-sm">Unduh Laporan CSV</a>
-        <a href="<?= e(url('/admin/audit-logs')) ?>" class="btn btn-outline-secondary btn-sm">Lihat Audit Log</a>
+<div class="eco-hero-banner mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <span class="badge hero-badge rounded-pill px-3 py-2 mb-2">Data Nyata &bull; Setoran Terverifikasi</span>
+            <h1 class="h3 fw-bold mb-1">Analitik Lingkungan</h1>
+            <p class="text-secondary mb-0">
+                Ringkasan dampak nyata dari setoran sampah terverifikasi, pembelajaran, dan kuis. Periode
+                <strong><?= e($fromLabel) ?></strong> sampai <strong><?= e($toLabel) ?></strong>.
+            </p>
+        </div>
+        <div class="col-md-4 d-none d-md-flex justify-content-end">
+            <img src="<?= e(asset('images/02_kota_hijau.png')) ?>" alt="Ilustrasi kota hijau berkelanjutan" class="eco-hero-illustration" loading="eager">
+        </div>
     </div>
 </div>
 
@@ -265,9 +267,12 @@ foreach ($wasteByCategory as $row) {
 <div class="row g-4 mb-4">
     <div class="col-12">
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white border-0 pt-4">
-                <h2 class="h6 fw-bold mb-0">Performa Bank Sampah</h2>
-                <div class="small text-muted">Perbandingan volume setoran selesai per bank pada periode ini.</div>
+            <div class="card-header bg-white border-0 pt-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <div>
+                    <h2 class="h6 fw-bold mb-0">Total Sampah per Bank Sampah (Penerima)</h2>
+                    <div class="small text-muted">Menampilkan total berat sampah (kg) yang benar-benar telah selesai diverifikasi penerima pada periode ini.</div>
+                </div>
+                <span class="badge text-bg-success px-3 py-2 align-self-start align-self-sm-center">Total: <?= e(number_format($totalWeightAll, 2)) ?> kg</span>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">

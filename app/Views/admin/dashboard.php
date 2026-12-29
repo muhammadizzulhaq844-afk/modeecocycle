@@ -11,12 +11,17 @@ $roleLabels = [
 $statusLabels = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'completed' => 'Selesai', 'rejected' => 'Ditolak'];
 $statusBadges = ['pending' => 'text-bg-warning', 'approved' => 'text-bg-info', 'completed' => 'text-bg-success', 'rejected' => 'text-bg-danger'];
 ?>
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 fw-bold mb-1">Dashboard Admin</h1>
-        <p class="text-secondary mb-0">Halo, <?= e($admin['name'] ?? 'Admin') ?>. Ringkasan data nyata ECOCYCLE (tanpa akun demo).</p>
+<div class="eco-hero-banner mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <span class="badge hero-badge rounded-pill px-3 py-2 mb-2">Penerbit &bull; Panel Kontrol</span>
+            <h1 class="h3 fw-bold mb-1">Dashboard Admin</h1>
+            <p class="text-secondary mb-0">Halo, <?= e($admin['name'] ?? 'Admin') ?>. Ringkasan data nyata ECOCYCLE (tanpa akun demo).</p>
+        </div>
+        <div class="col-md-4 d-none d-md-flex justify-content-end">
+            <img src="<?= e(asset('images/02_kota_hijau.png')) ?>" alt="Ilustrasi kota hijau berkelanjutan" class="eco-hero-illustration" loading="eager">
+        </div>
     </div>
-    <span class="badge text-bg-success align-self-start align-self-md-center px-3 py-2">Administrator</span>
 </div>
 
 <div class="row g-3 mb-4">

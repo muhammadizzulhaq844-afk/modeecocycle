@@ -174,7 +174,9 @@ final class User
         }
 
         $role = trim((string) ($filters['role'] ?? ''));
-        if ($role !== '' && in_array($role, ['admin', 'guru', 'siswa', 'masyarakat', 'penerima'], true)) {
+        if ($role === 'pengguna') {
+            $where[] = "r.name IN ('siswa', 'masyarakat')";
+        } elseif ($role !== '' && in_array($role, ['admin', 'guru', 'siswa', 'masyarakat', 'penerima'], true)) {
             $where[] = 'r.name = ?';
             $params[] = $role;
         }

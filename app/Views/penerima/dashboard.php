@@ -3,14 +3,20 @@ use App\Models\WasteSubmission;
 
 $status = (string) (($profile['is_complete'] ?? 0) == 1 ? 'Aktif' : 'Belum lengkap');
 ?>
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 fw-bold mb-1">Dashboard Penerima</h1>
-        <p class="text-secondary mb-0">Halo, <?= e($profile['name'] ?? 'Penerima') ?>. Kelola setoran sampah dan koin yang Anda berikan.</p>
-    </div>
-    <div class="d-flex flex-wrap gap-2 align-self-start align-self-md-center">
-        <a href="<?= e(url('/penerima/deposits')) ?>" class="btn btn-success btn-sm">Setoran Masuk</a>
-        <a href="<?= e(url('/penerima/withdrawals')) ?>" class="btn btn-outline-success btn-sm">Penarikan Koin</a>
+<div class="eco-hero-banner mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <span class="badge hero-badge rounded-pill px-3 py-2 mb-2">Penanggulangan &bull; Penerima</span>
+            <h1 class="h3 fw-bold mb-1">Dashboard Penerima</h1>
+            <p class="text-secondary mb-3">Halo, <?= e($profile['name'] ?? 'Penerima') ?>. Kelola setoran sampah dan koin yang Anda berikan.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?= e(url('/penerima/deposits')) ?>" class="btn btn-success btn-sm">Setoran Masuk</a>
+                <a href="<?= e(url('/penerima/withdrawals')) ?>" class="btn btn-outline-success btn-sm">Penarikan Koin</a>
+            </div>
+        </div>
+        <div class="col-md-4 d-none d-md-flex justify-content-end">
+            <img src="<?= e(asset('images/04_tempat_sampah_terpilah.png')) ?>" alt="Ilustrasi tempat sampah terpilah" class="eco-hero-illustration" loading="eager">
+        </div>
     </div>
 </div>
 

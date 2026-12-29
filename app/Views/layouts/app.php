@@ -29,21 +29,18 @@ if ($layoutInitials === '') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="bg-eco">
 <div class="app-top">
-    <nav class="navbar navbar-dark bg-eco-dark shadow-sm sticky-top app-topbar">
+    <nav class="navbar navbar-light eco-navbar-bg border-bottom sticky-top app-topbar">
         <div class="container-fluid px-3 px-lg-4 gap-2">
-            <button class="btn btn-topbar-toggle" type="button" id="sidebarToggle"
-                    aria-controls="appSidebar" aria-expanded="true" aria-label="Buka atau ciutkan menu">
-                <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-                </svg>
-            </button>
-            <a class="navbar-brand fw-bold d-flex align-items-center mb-0" href="<?= e(url('/dashboard')) ?>">
-                <span class="brand-mark">E</span>ECOCYCLE
+            <a class="navbar-brand fw-bold d-flex align-items-center mb-0 py-0" href="<?= e(url('/dashboard')) ?>">
+                <img src="<?= e(url('/assets/img/ecocycle-logo.png')) ?>" alt="ECOCYCLE" style="height:64px;width:auto;object-fit:contain;display:block;">
             </a>
             <div class="ms-auto d-flex align-items-center">
                 <div class="dropdown">

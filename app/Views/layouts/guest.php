@@ -10,28 +10,28 @@ $pageTitle = isset($title) && $title !== '' ? $title . ' - ' . $appName : $appNa
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="d-flex flex-column min-vh-100 bg-eco">
-<nav class="navbar navbar-expand-lg navbar-dark bg-eco-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light eco-navbar-bg border-bottom">
     <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center" href="<?= e(url('/')) ?>">
-            <span class="brand-mark">E</span>ECOCYCLE
+        <a class="navbar-brand fw-bold d-flex align-items-center py-1" href="<?= e(url('/')) ?>">
+            <img src="<?= e(url('/assets/img/ecocycle-logo.png')) ?>" alt="ECOCYCLE" style="height:80px;width:auto;object-fit:contain;display:block;">
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navGuest" aria-controls="navGuest" aria-expanded="false" aria-label="Buka menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navGuest">
+        <div class="d-flex align-items-center" id="navGuest">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-2 py-lg-0">
                 <?php if (Auth::check()): ?>
                     <li class="nav-item">
-                        <a class="btn btn-light btn-sm fw-semibold px-3" href="<?= e(url(dashboard_path((string) Auth::role()))) ?>">Dashboard</a>
+                        <a class="btn btn-success btn-sm fw-semibold px-3" href="<?= e(url(dashboard_path((string) Auth::role()))) ?>">Dashboard</a>
                     </li>
                 <?php else: ?>
-                    <li class="nav-item"><a class="nav-link" href="<?= e(url('/login')) ?>">Masuk</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-white" href="<?= e(url('/login')) ?>">Masuk</a></li>
                     <li class="nav-item">
-                        <a class="btn btn-light btn-sm fw-semibold px-3" href="<?= e(url('/register')) ?>">Daftar</a>
+                        <a class="btn btn-success btn-sm fw-semibold px-3" href="<?= e(url('/register')) ?>">Daftar</a>
                     </li>
                 <?php endif; ?>
             </ul>

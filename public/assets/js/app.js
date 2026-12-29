@@ -176,4 +176,52 @@
         });
         syncPenanggulanganSub();
     }
+
+    // Transisi scroll-reveal lembut (dari bawah & samping) di seluruh halaman.
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+        var revealTargets = document.querySelectorAll(
+            'main section, main .eco-hero-banner, main .hero, main .card, main .admin-kpi-tile'
+        );
+        var filtered = [];
+        revealTargets.forEach(function (el) {
+            // Hindari double-animasi pada kartu di dalam kartu/modal.
+            if (el.closest('.modal') || el.parentElement && el.parentElement.closest('.eco-reveal')) {
+                return;
+            }
+            filtered.push(el);
+        });
+
+        filtered.forEach(function (el, idx) {
+            el.classList.add('eco-reveal');
+            if (el.matches('.eco-hero-banner, .hero')) {
+                el.classList.add('eco-reveal-up');
+            } else if (el.matches('.admin-kpi-tile')) {
+                el.classList.add('eco-reveal-up');
+                el.style.transitionDelay = ((idx % 4) * 55) + 'ms';
+            } else {
+                var mod = idx % 3;
+                if (mod === 1) {
+                    el.classList.add('eco-reveal-left');
+                } else if (mod === 2) {
+                    el.classList.add('eco-reveal-right');
+                } else {
+                    el.classList.add('eco-reveal-up');
+                }
+            }
+        });
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+        filtered.forEach(function (el) {
+            observer.observe(el);
+        });
+    }
 })();

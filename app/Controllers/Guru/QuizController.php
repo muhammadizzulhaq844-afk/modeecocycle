@@ -56,6 +56,7 @@ final class QuizController
             'quiz' => null,
             'modules' => LearningModule::allForDropdown(),
             'preselectedModule' => trim((string) ($request->query['module_id'] ?? '')),
+            'extraScripts' => ['js/quiz-builder.js'],
         ]);
     }
 
@@ -66,34 +67,100 @@ final class QuizController
         if ($error !== null) {
             return $this->failForm('/guru/quizzes/create', $error, $input);
         }
-        if (LearningModule::find((int) $input['module_id']) === null) {
-            return $this->failForm('/guru/quizzes/create', 'Materi yang dipilih tidak ditemukan.', $input);
+        if ($input['module_id'] !== '') {
+            if (LearningModule::find((int) $input['module_id']) === null) {
+                return $this->failForm('/guru/quizzes/create', 'Materi yang dipilih tidak ditemukan.', $input);
+            }
+            $moduleId = (int) $input['module_id'];
+        } else {
+            $firstModules = LearningModule::allForDropdown();
+            if ($firstModules === []) {
+                return $this->failForm('/guru/quizzes/create', 'Belum ada materi tersedia di sistem.', $input);
+            }
+            $moduleId = (int) $firstModules[0]['id'];
         }
 
+        // Parse dan validasi soal inline (jika dikirim dari builder jumlah soal).
+        $rawQuestions = $request->post['questions'] ?? [];
+        $parsedQuestions = [];
+        if (is_array($rawQuestions) && $rawQuestions !== []) {
+            ksort($rawQuestions, SORT_NUMERIC);
+            foreach ($rawQuestions as $num => $qData) {
+                if (!is_array($qData)) {
+                    continue;
+                }
+                $qNum = (int) $num;
+                $qText = trim((string) ($qData['text'] ?? ''));
+                if ($qText === '') {
+                    return $this->failForm('/guru/quizzes/create', 'Pertanyaan untuk Soal No. ' . $qNum . ' wajib diisi.', $input);
+                }
+                $rawOpts = is_array($qData['options'] ?? null) ? $qData['options'] : [];
+                $correctIdx = (int) ($qData['correct'] ?? -1);
+                $cleanOpts = [];
+                $hasCorrect = false;
+                foreach ($rawOpts as $oIdx => $oText) {
+                    $txt = trim((string) $oText);
+                    if ($txt === '') {
+                        continue;
+                    }
+                    $isCorrect = ((int) $oIdx === $correctIdx) ? 1 : 0;
+                    if ($isCorrect === 1) {
+                        $hasCorrect = true;
+                    }
+                    $cleanOpts[] = ['text' => $txt, 'is_correct' => $isCorrect];
+                }
+                if (count($cleanOpts) < 2) {
+                    return $this->failForm('/guru/quizzes/create', 'Soal No. ' . $qNum . ' minimal harus memiliki 2 pilihan jawaban.', $input);
+                }
+                if (!$hasCorrect) {
+                    return $this->failForm('/guru/quizzes/create', 'Pilih satu jawaban benar pada pilihan yang terisi untuk Soal No. ' . $qNum . '.', $input);
+                }
+                $parsedQuestions[] = [
+                    'order' => $qNum > 0 ? $qNum : (count($parsedQuestions) + 1),
+                    'text' => $qText,
+                    'options' => $cleanOpts,
+                ];
+            }
+        }
+
+        $publishNow = $parsedQuestions !== [] && (string) ($request->post('publish_now', '') ?? '') === '1';
         $guruId = (int) Auth::id();
         $ip = $request->ip();
         $record = [
-            'module_id' => (int) $input['module_id'],
+            'module_id' => $moduleId,
             'created_by' => $guruId,
             'title' => $input['title'],
             'description' => $input['description'] !== '' ? $input['description'] : null,
             'passing_score' => (int) $input['passing_score'],
             'time_limit_minutes' => $input['time_limit_minutes'] !== '' ? (int) $input['time_limit_minutes'] : null,
-            'is_published' => 0,
+            'is_published' => $publishNow ? 1 : 0,
             'is_demo' => 0,
         ];
 
-        $quizId = Database::transaction(static function () use ($record, $guruId, $ip): int {
+        $quizId = Database::transaction(static function () use ($record, $parsedQuestions, $guruId, $ip): int {
             $id = Quiz::create($record);
+            foreach ($parsedQuestions as $qItem) {
+                $qId = Question::create($id, $qItem['text'], null, $qItem['order'], null);
+                foreach ($qItem['options'] as $oOrder => $opt) {
+                    Option::create($qId, $opt['text'], $opt['is_correct'], $oOrder + 1);
+                }
+            }
             AuditLog::record($guruId, 'quiz.created', 'quiz', $id, [
                 'title' => $record['title'],
                 'module_id' => $record['module_id'],
+                'question_count' => count($parsedQuestions),
+                'is_published' => $record['is_published'],
             ], $ip);
             return $id;
         });
 
         $quiz = Quiz::find($quizId);
-        Session::flash('success', 'Kuis dibuat sebagai draft dengan kode ' . (string) ($quiz['access_code'] ?? '-') . '. Tambahkan soal lalu terbitkan.');
+        $code = (string) ($quiz['access_code'] ?? '-');
+        if ($publishNow) {
+            Session::flash('success', 'Kuis & ' . count($parsedQuestions) . ' soal berhasil disimpan dan diterbitkan! Kode kuis: ' . $code . '.');
+        } else {
+            Session::flash('success', 'Kuis dibuat sebagai draft dengan kode ' . $code . '. Tambahkan atau periksa soal lalu terbitkan.');
+        }
         return redirect('/guru/quizzes/' . $quizId . '/edit');
     }
 
@@ -377,7 +444,7 @@ final class QuizController
     private function validateQuizInput(array $input): ?string
     {
         $validator = Validator::make($input, [
-            'module_id' => 'required|integer',
+            'module_id' => 'integer',
             'title' => 'required|min:3|max:150',
             'description' => 'max:255',
             'passing_score' => 'required|integer|min_value:1|max_value:100',

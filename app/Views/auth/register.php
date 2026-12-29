@@ -1,4 +1,5 @@
-<section class="container py-5">
+<section class="auth-register-bg py-5">
+    <div class="container">
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-7">
             <div class="card border-0 shadow-sm auth-card-wide mx-auto">
@@ -93,5 +94,6 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </section>

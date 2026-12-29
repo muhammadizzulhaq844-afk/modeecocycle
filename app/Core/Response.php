@@ -38,7 +38,7 @@ final class Response
             header('Referrer-Policy: strict-origin-when-cross-origin');
             // style-src mengizinkan inline style karena komponen Bootstrap (collapse, progress bar) memakai atribut style.
             // script-src tetap ketat: tidak ada inline script; semua JS ada di public/assets/js/.
-            header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+            header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
             foreach ($this->headers as $name => $value) {
                 header($name . ': ' . $value);
             }

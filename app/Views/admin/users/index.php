@@ -1,9 +1,16 @@
 <?php
 $roleLabels = [
-    'admin' => 'Administrator',
-    'guru' => 'Guru',
-    'siswa' => 'Siswa',
-    'masyarakat' => 'Masyarakat',
+    'admin' => 'Penerbit',
+    'guru' => 'Penanggulangan — Guru',
+    'penerima' => 'Penanggulangan — Penerima Setoran',
+    'siswa' => 'Pengguna',
+    'masyarakat' => 'Pengguna',
+];
+$roleFilterOptions = [
+    'pengguna' => 'Pengguna',
+    'guru' => 'Penanggulangan — Guru',
+    'penerima' => 'Penanggulangan — Penerima Setoran',
+    'admin' => 'Penerbit',
 ];
 $paginationBaseUrl = '/admin/users';
 $paginationQuery = [
@@ -15,7 +22,7 @@ $paginationQuery = [
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
     <div>
         <h1 class="h3 fw-bold mb-1">Manajemen Pengguna</h1>
-        <p class="text-secondary mb-0">Kelola akun administrator, guru, siswa, dan masyarakat.</p>
+        <p class="text-secondary mb-0">Kelola akun penerbit, penanggulangan, dan pengguna.</p>
     </div>
     <a href="<?= e(url('/admin/users/create')) ?>" class="btn btn-success align-self-start align-self-md-center">
         + Tambah Pengguna
@@ -34,9 +41,9 @@ $paginationQuery = [
                 <label for="filterRole" class="form-label small text-muted mb-1">Role</label>
                 <select class="form-select" id="filterRole" name="role">
                     <option value="">Semua role</option>
-                    <?php foreach ($roles as $role): ?>
-                        <option value="<?= e($role['name']) ?>"<?= ($filters['role'] ?? '') === $role['name'] ? ' selected' : '' ?>>
-                            <?= e($role['label']) ?>
+                    <?php foreach ($roleFilterOptions as $optValue => $optLabel): ?>
+                        <option value="<?= e($optValue) ?>"<?= ($filters['role'] ?? '') === $optValue ? ' selected' : '' ?>>
+                            <?= e($optLabel) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -64,7 +71,6 @@ $paginationQuery = [
             <tr>
                 <th scope="col">Pengguna</th>
                 <th scope="col">Role</th>
-                <th scope="col">Sekolah / Kelas</th>
                 <th scope="col">Status</th>
                 <th scope="col">Terdaftar</th>
                 <th scope="col" class="text-end">Aksi</th>
@@ -73,7 +79,7 @@ $paginationQuery = [
             <tbody>
             <?php if ($users === []): ?>
                 <tr>
-                    <td colspan="6" class="text-center text-muted py-4">Tidak ada pengguna yang cocok dengan pencarian.</td>
+                    <td colspan="5" class="text-center text-muted py-4">Tidak ada pengguna yang cocok dengan pencarian.</td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($users as $row): ?>
@@ -97,16 +103,6 @@ $paginationQuery = [
                         </td>
                         <td>
                             <span class="badge text-bg-light border"><?= e($roleLabels[$roleName] ?? ucfirst($roleName)) ?></span>
-                        </td>
-                        <td class="small">
-                            <?php if (($row['school_name'] ?? null) !== null): ?>
-                                <div><?= e($row['school_name']) ?></div>
-                                <?php if (($row['class_name'] ?? null) !== null): ?>
-                                    <div class="text-muted"><?= e($row['class_name']) ?></div>
-                                <?php endif; ?>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
                         </td>
                         <td>
                             <?php if ($isActive): ?>

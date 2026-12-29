@@ -1,14 +1,20 @@
 <?php
 use App\Models\WasteSubmission;
 ?>
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 fw-bold mb-1">Dashboard Guru</h1>
-        <p class="text-secondary mb-0">Halo, <?= e($user['name'] ?? 'Guru') ?>. Buat kuis dengan kode dan setor sampah untuk mendapat koin.</p>
-    </div>
-    <div class="d-flex flex-wrap gap-2 align-self-start align-self-md-center">
-        <a href="<?= e(url('/guru/quizzes/create')) ?>" class="btn btn-success btn-sm">+ Buat Kuis</a>
-        <a href="<?= e(url('/deposits/create')) ?>" class="btn btn-outline-success btn-sm">+ Ajukan Setoran</a>
+<div class="eco-hero-banner mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <span class="badge hero-badge rounded-pill px-3 py-2 mb-2">Penanggulangan &bull; Guru</span>
+            <h1 class="h3 fw-bold mb-1">Dashboard Guru</h1>
+            <p class="text-secondary mb-3">Halo, <?= e($user['name'] ?? 'Guru') ?>. Buat kuis dengan kode dan setor sampah untuk mendapat koin.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?= e(url('/guru/quizzes/create')) ?>" class="btn btn-success btn-sm">+ Buat Kuis</a>
+                <a href="<?= e(url('/deposits/create')) ?>" class="btn btn-outline-success btn-sm">+ Ajukan Setoran</a>
+            </div>
+        </div>
+        <div class="col-md-4 d-none d-md-flex justify-content-end">
+            <img src="<?= e(asset('images/03_karakter_pengguna.png')) ?>" alt="Ilustrasi karakter edukasi lingkungan" class="eco-hero-illustration" loading="eager">
+        </div>
     </div>
 </div>
 
