@@ -51,7 +51,6 @@ if ($sidebarRole !== 'admin') {
         $simpleLinks[] = ['label' => 'Pengajuan Setoran', 'href' => url('/deposits'), 'path' => '/deposits', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Kuis Saya', 'href' => url('/guru/quizzes'), 'path' => '/guru/quizzes', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Koin & Tarik Koin', 'href' => url('/waste-bank'), 'path' => '/waste-bank', 'prefix' => false];
-        $simpleLinks[] = ['label' => 'Lokasi Penerima', 'href' => url('/waste-banks'), 'path' => '/waste-banks', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Setorin', 'href' => url('/receivers'), 'path' => '/receivers', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Gabung Kuis', 'href' => url('/quiz/join'), 'path' => '/quiz/join', 'prefix' => false];
         $simpleLinks[] = ['label' => 'Pratinjau Edukasi', 'href' => url('/materials'), 'path' => '/materials', 'prefix' => true];
@@ -67,7 +66,6 @@ if ($sidebarRole !== 'admin') {
         $simpleLinks[] = ['label' => 'Edukasi Lingkungan', 'href' => url('/materials'), 'path' => '/materials', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Gabung Kuis', 'href' => url('/quiz/join'), 'path' => '/quiz/join', 'prefix' => false];
         $simpleLinks[] = ['label' => 'Progres Belajar', 'href' => url('/progress'), 'path' => '/progress', 'prefix' => true];
-        $simpleLinks[] = ['label' => 'Lokasi Penerima', 'href' => url('/waste-banks'), 'path' => '/waste-banks', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Setorin', 'href' => url('/receivers'), 'path' => '/receivers', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Pengajuan Setoran', 'href' => url('/deposits'), 'path' => '/deposits', 'prefix' => true];
         $simpleLinks[] = ['label' => 'Bank Sampah Digital', 'href' => url('/waste-bank'), 'path' => '/waste-bank', 'prefix' => false];

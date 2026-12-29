@@ -17,7 +17,6 @@ $steps = [
     ['1', 'Belajar', 'Buka materi lingkungan untuk memahami jenis sampah dan cara memilahnya.'],
     ['2', 'Kerjakan Kuis', 'Jawab kuis di akhir materi untuk menguji pemahamanmu.'],
     ['3', 'Setor Sampah', 'Pilih bank sampah, tentukan kategori dan perkiraan berat, lalu kirim pengajuan setoran.'],
-    ['4', 'Verifikasi Admin', 'Admin memeriksa dan menimbang berat aktual. Setelah disetujui dan diselesaikan, poin Eco masuk ke akunmu.'],
 ];
 
 $roles = [
@@ -65,7 +64,6 @@ $roles = [
     </div>
 </div>
 
-<?php require BASE_PATH . '/app/Views/partials/receiver-marketplace.php'; ?>
 
 <section class="mb-4">
     <h2 class="h4 fw-bold mb-3">Fitur utama</h2>

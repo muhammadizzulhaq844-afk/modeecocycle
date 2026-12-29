@@ -167,8 +167,8 @@ final class User
 
         $search = trim((string) ($filters['q'] ?? ''));
         if ($search !== '') {
-            $where[] = '(u.name LIKE ? OR u.email LIKE ?)';
-            $like = '%' . $search . '%';
+            $where[] = '(LOWER(u.name) LIKE ? OR LOWER(u.email) LIKE ?)';
+            $like = '%' . strtolower($search) . '%';
             $params[] = $like;
             $params[] = $like;
         }

@@ -132,16 +132,6 @@ $statusBadges = ['pending' => 'text-bg-warning', 'approved' => 'text-bg-info', '
                     </tbody>
                 </table>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="<?= e(url('/admin/users')) ?>" class="btn btn-outline-success btn-sm">Kelola Pengguna</a>
-                    <a href="<?= e(url('/admin/waste-banks')) ?>" class="btn btn-outline-success btn-sm">Bank Sampah</a>
-                    <a href="<?= e(url('/admin/waste-categories')) ?>" class="btn btn-outline-success btn-sm">Kategori Sampah</a>
-                    <a href="<?= e(url('/admin/analytics')) ?>" class="btn btn-outline-success btn-sm">Analitik</a>
-                    <a href="<?= e(url('/admin/reports')) ?>" class="btn btn-outline-success btn-sm">Laporan CSV</a>
-                    <a href="<?= e(url('/admin/audit-logs')) ?>" class="btn btn-outline-secondary btn-sm">Audit Log</a>
-                </div>
-            </div>
         </div>
     </div>
 </div>

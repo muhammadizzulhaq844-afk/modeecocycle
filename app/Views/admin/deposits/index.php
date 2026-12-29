@@ -60,6 +60,7 @@ $paginationQuery = [
             <thead class="table-light">
             <tr>
                 <th scope="col">Penyetor</th>
+                <th scope="col">Penerima</th>
                 <th scope="col">Bank Sampah</th>
                 <th scope="col" class="text-center">Item</th>
                 <th scope="col" class="text-end">Poin</th>
@@ -71,7 +72,7 @@ $paginationQuery = [
             <tbody>
             <?php if ($deposits === []): ?>
                 <tr>
-                    <td colspan="7" class="text-center text-muted py-4">Belum ada pengajuan setoran yang sesuai.</td>
+                    <td colspan="8" class="text-center text-muted py-4">Belum ada pengajuan setoran yang sesuai.</td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($deposits as $row): ?>
@@ -92,8 +93,11 @@ $paginationQuery = [
                             <div class="small text-muted text-break"><?= e($row['user_email']) ?></div>
                         </td>
                         <td>
+                            <div class="fw-semibold"><?= e($row['receiver_name'] ?? '-') ?></div>
+                            <div class="small text-muted"><?= e($row['receiver_email'] ?? '') ?></div>
+                        </td>
+                        <td>
                             <div class="fw-semibold"><?= e($row['bank_name']) ?></div>
-                            <div class="small text-muted">#<?= e($row['id']) ?></div>
                         </td>
                         <td class="text-center"><?= e($row['item_count'] ?? 0) ?> kategori</td>
                         <td class="text-end text-nowrap">
