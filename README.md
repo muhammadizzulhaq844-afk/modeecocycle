@@ -189,3 +189,5 @@ tests/           run.php, TestCase.php, Unit/, Integration/
 | Tabel tidak lengkap setelah update | Database lama belum menjalankan skema terbaru | Jalankan `php scripts/install.php` (aman diulang, tanpa menghapus data) |
 | Setoran lama tidak muncul di menu pengajuan | Database masih memakai tabel lama `waste_deposits` | Jalankan `php scripts/install.php`; data dimigrasikan otomatis ke `waste_submissions` |
 | Sesi langsung habis | Zona waktu/sesi hosting | Cek `SESSION_IDLE_MINUTES`, pastikan folder session PHP dapat ditulis |
+#   t h i s - e c o c y c l e - u b a y  
+ 
